@@ -26,6 +26,7 @@ venv/
 ENV/
 
 *.log
+dry_run_results.json
 .mypy_cache/
 .pytest_cache/
 .coverage
