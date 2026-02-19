@@ -1,0 +1,172 @@
+# CLAUDE.md — AI Assistant Guide for poly-algo
+
+This file provides instructions and context for AI coding assistants (Claude, Copilot, etc.) working in this repository. Keep it up to date as the project evolves.
+
+---
+
+## Repository Overview
+
+**Repository:** `rbcsc/poly-algo`
+**Purpose:** Polynomial algorithm implementations and related utilities.
+**Status:** Early-stage / bootstrapping — the repository is currently being set up.
+
+---
+
+## Repository Structure
+
+```
+poly-algo/
+├── CLAUDE.md          # This file — AI assistant guide
+└── (source files to be added)
+```
+
+Update this tree as directories and files are added.
+
+---
+
+## Development Workflow
+
+### Branching Strategy
+
+- **Main branch:** `main` (or `master` — update when established)
+- **Feature branches:** use descriptive names, e.g. `feature/polynomial-gcd`
+- **AI-generated branches:** prefixed with `claude/`, e.g. `claude/<description>-<session-id>`
+
+### Typical Workflow
+
+```bash
+# 1. Create a feature branch off main
+git checkout -b feature/<short-description>
+
+# 2. Make changes, then commit with a descriptive message
+git add <files>
+git commit -m "feat: add polynomial GCD via Euclidean algorithm"
+
+# 3. Push the branch
+git push -u origin feature/<short-description>
+
+# 4. Open a pull request for review
+```
+
+### Commit Message Conventions
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/):
+
+| Prefix | Use for |
+|--------|---------|
+| `feat:` | New algorithm or feature |
+| `fix:` | Bug fixes |
+| `perf:` | Performance improvements |
+| `refactor:` | Code restructuring without behavior change |
+| `test:` | Adding or updating tests |
+| `docs:` | Documentation updates |
+| `chore:` | Build config, CI, tooling |
+
+---
+
+## Building and Running
+
+> Update this section once a build system is chosen.
+
+```bash
+# Placeholder — replace with actual commands once configured
+# Examples:
+# npm install && npm run build
+# make build
+# cargo build
+# python -m pytest
+```
+
+---
+
+## Testing
+
+> Update this section when a test framework is added.
+
+### Running Tests
+
+```bash
+# Placeholder — replace with actual test command
+# npm test
+# make test
+# pytest
+# cargo test
+```
+
+### Test Conventions
+
+- Every algorithm implementation should have a corresponding test file.
+- Tests must cover: correctness with known inputs, edge cases (empty input, degree-0 polynomials, negative coefficients), and any documented invariants.
+- Aim for high coverage of non-trivial code paths.
+
+---
+
+## Linting and Formatting
+
+> Update this section when linters/formatters are configured.
+
+```bash
+# Placeholder — replace with actual lint command
+# npm run lint
+# make lint
+# ruff check .
+# cargo clippy
+```
+
+- Code should pass all linting checks before a PR is merged.
+- Prefer consistent formatting enforced by an auto-formatter (Prettier, Black, rustfmt, etc.) over manual style decisions.
+
+---
+
+## Key Conventions for AI Assistants
+
+### General Rules
+
+1. **Read before editing.** Always read the relevant file(s) before proposing or applying changes.
+2. **Minimal diffs.** Only change what is necessary. Avoid reformatting unrelated code.
+3. **No speculative features.** Do not add functionality that was not requested.
+4. **No dead code.** Remove unused variables, imports, and functions; do not leave them commented out.
+5. **Preserve tests.** Never delete or skip existing tests. If a test is broken by an intentional change, update it with an explanation.
+
+### Algorithm Implementations
+
+- Each algorithm should live in its own clearly named file.
+- Include a docstring/comment block describing: the algorithm name, time complexity (Big-O), space complexity, and any preconditions or limitations.
+- Use exact arithmetic where possible to avoid floating-point drift in polynomial operations.
+- Public interfaces should be kept simple; expose only what callers need.
+
+### Security
+
+- Do not introduce `eval`, `exec`, `shell=True`, or equivalent dynamic execution constructs without a clear and documented reason.
+- Validate external inputs at system boundaries.
+- Never commit secrets, tokens, or credentials.
+
+### Pull Requests
+
+When opening a PR, include:
+- **What** was changed and **why**
+- Any relevant algorithm references (paper, Wikipedia, textbook)
+- Instructions for testing the change manually if automated tests are insufficient
+
+---
+
+## Adding New Algorithms
+
+When implementing a new algorithm:
+
+1. Create a file named after the algorithm, e.g. `polynomial_gcd.py` / `polynomial_gcd.ts` / `poly_gcd.rs`.
+2. Add unit tests in the corresponding test file or test directory.
+3. Document time and space complexity in the module header.
+4. Update the repository structure section in this file.
+5. If the algorithm has well-known edge cases, add them explicitly as test cases.
+
+---
+
+## Contact and Resources
+
+- **Issues / PRs:** Open via the repository's Git hosting interface.
+- **Feedback on this file:** Edit `CLAUDE.md` directly and submit a PR.
+
+---
+
+*Last updated: 2026-02-19. Regenerated by Claude Code based on repository state.*
